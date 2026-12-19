@@ -4,13 +4,32 @@ Kabysheva Zukhra, SE-2409 | 18 December 2026 | OpenAI ChatGPT
 
 ## Key prompt
 
-> Максимум 10 стр
-> нужно спесифай план на 10 уик
+>Act as an academic reviewer of my individual PA1 assignment.
 >
-> сделай все по критериям
-> Я Kabysheva Zukhra Group: Se-2409
-> мне нужно именно моя часть
-> сделай все по криетриям и не иишный как студент
+>Student: Kabysheva Zukhra
+>Group: SE-2409
+>Project: Development of a Mobile Application for Collaborative Trip Planning.
+>
+>Review my report against the official PA1 assessment criteria.
+>
+>Check the following:
+>
+>1. Problem definition and measurable objectives.
+>2. Relevance and interpretation of survey results.
+>3. Critical analysis of scientific literature.
+>4. Comparison of existing systems and technologies.
+>5. Project scope and measurable success criteria.
+>6. Individual ten-week implementation plan.
+>7. Evidence of individual contributions in GitHub and YouTrack.
+>8. IEEE reference formatting.
+>9. AI Use Statement and AI usage log.
+>10. Compliance with the maximum ten-page limit.
+>
+>Identify missing requirements, inconsistencies, unsupported claims and broken references. Distinguish completed work from planned activities.
+>
+>Provide an estimated score for each assessment criterion and explain any deductions.
+>
+>Do not invent interviews, research results, test results or repository contributions. Do not rewrite the report. Provide specific recommendations that I can review and implement myself.
 
 ## Evidence clarification
 
