@@ -1,50 +1,35 @@
+# PA1 — Kabysheva Zukhra (SE-2409)
 
-# PA1 — Individual Submission
+Development of a Mobile Application for Collaborative Trip Planning. Supervisor: Aigerim Kydyrbekova. GitHub: Zukhra2409.
 
-## Student Information
+## Individual materials
 
-- Student: Kabysheva Zukhra
-- Group: SE-2409
-- GitHub: Zukhra2409
-- Supervisor: Aigerim Kydyrbekova
-- Project: Development of a Mobile Application for Collaborative Trip Planning
+- [individual-charter.md](individual-charter.md)
+- [survey-analysis.md](survey-analysis.md)
+- [related-work.md](related-work.md)
+- [10-week-plan.md](10-week-plan.md)
+- [individual-contribution.md](individual-contribution.md)
+- [ai-log.md](ai-log.md)
 
-## Individual Responsibilities
+## Shared project materials
 
-- User research and survey analysis
-- Literature review and requirements specification
-- Trip creation and input validation
-- Budget calculation and cost preview
-- Itinerary editing and collaborative voting
-- Client-side testing and integration
+- [project-proposal.docx](../../project-proposal.docx)
+- [literature-review.md](../../literature-review.md)
+- [existing-system-comparison.docx](../../existing-system-comparison.docx)
+- [technology-comparison-client-ai.docx](../../technology-comparison-client-ai.docx)
+- [mvp-scope-and-responsibilities.md](../../mvp-scope-and-responsibilities.md)
+- [requirements-specification.md](../../requirements-specification.md)
+- [architecture-and-use-cases.md](../../architecture-and-use-cases.md)
+- [planning-budget-module.md](../../planning-budget-module.md)
+- [verification-and-evaluation-plan.md](../../verification-and-evaluation-plan.md)
+- [zukhra-pre-defense-submission.md](../../zukhra-pre-defense-submission.md)
 
-## Existing Project Documentation
+## Evidence limits
 
-- [Project Proposal](../../project-proposal.docx)
-- [Literature Review](../../literature-review.md)
-- [Survey Results](../../research/survey-results.md)
-- [MVP Scope](../../mvp-scope-and-responsibilities.md)
-- [Requirements](../../requirements-specification.md)
-- [Budget Module](../../planning-budget-module.md)
-- [Verification Plan](../../verification-and-evaluation-plan.md)
+15 survey responses; no interviews. The instructor must confirm whether survey-only evidence meets the discussion requirement. The 80-hour individual plan is an estimate within the 150-hour course, not a full course accounting. The historical 34 budget checks are not newly executed. The PA1 tag is pending team agreement.
 
-## Previous Individual Contributions
+## AI use statement
 
-- PR #3 — Project README
-- PR #7 — Documentation and integration
-- PR #10 — Requirements and budget calculation core
-- PR #12 — Backend revision integration
-- PR #14 — Final documentation corrections
+## 9   AI Use Statement
 
-All five pull requests were merged.
-
-## Research Evidence
-
-The preliminary research is based on 15 survey responses.
-No interviews were conducted.
-
-## PA1 Objective
-
-Define and justify my individual engineering scope,
-review existing solutions, establish measurable success
-criteria and prepare a ten-week implementation plan.
+I used OpenAI ChatGPT to organise my project materials, draft and edit the English report, check publication details, compare systems and technologies, and prepare the weekly plan and test examples. Survey counts and prior test results come from the October records. The cost example is synthetic.
