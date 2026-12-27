@@ -36,4 +36,10 @@ Checks cover exact cents, precision boundaries, invalid inputs/dates, unit multi
 4. Owner/editor invitation and voting controls using backend idempotency/access rules.
 5. API serialization/adapters, UI integration tests and actual device/browser checks.
 
+## PA2 local draft extension
+
+The code above documents the DIP-42 baseline as of 23 October 2026. The PA2 branch adds `BudgetDraft` and `BudgetDraftSubmission` on top of that existing core. The local draft retains an immutable saved snapshot, uses a separate working copy, recalculates after add/remove/replace, cancels without changing the saved lines, detects mismatch against an expected version, and only prepares an immutable save payload when the preview is complete and within budget. The payload carries its expected version. This is not a database save: the trusted server must still authorize the member, recheck source freshness and constraints, compare the version atomically, and persist the result.
+
+The PA2 implementation and evidence are listed in [docs/pa2/zukhra](pa2/zukhra/README.md). Current rerun: analyzer clean and 42/42 Dart deterministic checks pass, including 8 additional local draft/version checks. The browser proof uses the Dart module compiled to JavaScript; it is not a second budget implementation. Flutter controls, backend conflict handling and cross-client tests remain planned.
+
 These tasks are the planned module scope, not implemented capabilities of the initial calculator.

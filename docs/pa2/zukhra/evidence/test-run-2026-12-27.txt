@@ -1,0 +1,93 @@
+PA2 local verification run
+UTC: 2026-12-27 16:10:44
+
+$ dart analyze src/planning_core tests/planning_core examples/budget_preview.dart web/budget_preview.dart
+Analyzing planning_core, planning_core, budget_preview.dart, budget_preview.dart...
+No issues found!
+
+$ dart run tests/planning_core/budget_test.dart
+PASS decimal cents exact
+PASS one fractional digit
+PASS integer KZT
+PASS precision boundary
+PASS reject rounding silently
+PASS reject negative
+PASS reject malformed
+PASS reject overflow money
+PASS reject zero budget
+PASS reject zero travelers
+PASS reject reversed dates
+PASS reject timed date
+PASS per person multiplies party
+PASS group not multiplied
+PASS quantity explicit
+PASS exact budget accepted
+PASS one cent excess rejected
+PASS unknown not free
+PASS zero with provenance allowed
+PASS missing source incomplete
+PASS missing check date incomplete
+PASS mixed currency incomplete
+PASS missing cost category incomplete
+PASS duplicate ID rejected
+PASS duplicate economic charge rejected
+PASS outside trip rejected
+PASS normalization overflow rejected
+PASS sum overflow rejected
+PASS daily and category sums
+PASS replacement preview no mutation
+PASS removal preview rechecks completeness
+PASS unknown removal rejected
+PASS input required categories copied
+PASS immutable result
+PASS draft edit recalculates without mutating saved input
+PASS draft exact per person and group totals
+PASS draft cancellation restores original snapshot
+PASS stale draft blocks save and exposes version mismatch
+PASS current draft creates immutable version guarded submission
+PASS draft rejects incomplete or over limit proposal
+PASS invalid edit does not replace draft state
+PASS negative base version rejected
+42/42 deterministic budget checks passed. No backend or Flutter UI tested.
+
+$ dart run examples/budget_preview.dart
+Estimated total: 7500.0 KZT
+Remaining: 2500.0 KZT
+Within estimated budget: true
+
+$ node --test tests/server/planning-guard.test.mjs
+✔ trusted per-person normalization, without input mutation (7.967333ms)
+✔ normalized group amount stays constant for different party sizes (0.166ms)
+✔ owner is permitted (0.057375ms)
+✔ FORBIDDEN: outsider (0.169166ms)
+✔ FORBIDDEN: removed (0.052833ms)
+✔ FORBIDDEN: forgedIdentity (0.044875ms)
+✔ FORBIDDEN: foreignTrip (0.042042ms)
+✔ FORBIDDEN: unsupportedRole (0.0485ms)
+✔ VERSION_CONFLICT: stale (0.05775ms)
+✔ DOUBLE_NORMALIZATION: quantityOnNormalized (0.093291ms)
+✔ INCOMPLETE_ESTIMATE: missingPrice (0.053542ms)
+✔ STALE_PRICE: stalePrice (0.213292ms)
+✔ STALE_PRICE: futurePrice (0.071542ms)
+✔ missing or impossible quote timestamp rejected (0.858333ms)
+✔ INVALID_PLACE: inactivePlace (0.03975ms)
+✔ INVALID_PLACE: foreignLine (0.034125ms)
+✔ INVALID_DATE: impossibleDate (0.038208ms)
+✔ OUTSIDE_TRIP: wrongDay (0.035667ms)
+✔ DUPLICATE_CHARGE: doubleCharge (0.043417ms)
+✔ INCOMPLETE_ESTIMATE: missingCategory (0.043625ms)
+✔ INCOMPLETE_ESTIMATE: currencyMismatch (0.034959ms)
+✔ INVALID_UNIT: unknownUnit (0.040125ms)
+✔ OVER_BUDGET: centOver (0.037333ms)
+✔ MONEY_OVERFLOW: multipliedOverflow (0.035416ms)
+✔ exact budget boundary including free sourced item (0.044792ms)
+✔ decimal parsing is exact, rejects precision loss and negatives (0.067084ms)
+✔ server ignores forged client totals and uses trusted prices (0.030708ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.392792
