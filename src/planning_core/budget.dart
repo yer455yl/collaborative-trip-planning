@@ -190,3 +190,89 @@ BudgetResult previewBudgetEdit(
     ...additions,
   ]);
 }
+
+/// In-memory edit session. It never writes the saved trip or performs a save.
+/// The caller must send [BudgetDraftSubmission.expectedVersion] to an
+/// authoritative versioned command and reload after a stale-version response.
+class BudgetDraft {
+  final TripBudget trip;
+  final int expectedVersion;
+  final List<BudgetLine> _saved;
+  List<BudgetLine> _working;
+  bool _cancelled = false;
+
+  BudgetDraft({
+    required this.trip,
+    required this.expectedVersion,
+    required List<BudgetLine> saved,
+  }) : _saved = List.unmodifiable(saved),
+       _working = List.unmodifiable(saved) {
+    if (expectedVersion < 0) {
+      throw ArgumentError.value(expectedVersion, 'expectedVersion');
+    }
+    calculateBudget(trip, _saved);
+  }
+
+  List<BudgetLine> get lines => List.unmodifiable(_working);
+  bool get isCancelled => _cancelled;
+  BudgetResult get preview => calculateBudget(trip, _working);
+
+  /// Recalculates after add, remove, or replacement without mutating [saved].
+  void edit({
+    Set<String> removeIds = const {},
+    List<BudgetLine> additions = const [],
+  }) {
+    _ensureOpen();
+    previewBudgetEdit(
+      trip,
+      _working,
+      removeIds: removeIds,
+      additions: additions,
+    );
+    _working = List.unmodifiable([
+      ..._working.where((line) => !removeIds.contains(line.id)),
+      ...additions,
+    ]);
+  }
+
+  bool isStaleAt(int currentVersion) => currentVersion != expectedVersion;
+
+  /// Cancels only this local draft. The originally saved lines remain intact.
+  void cancel() {
+    _ensureOpen();
+    _cancelled = true;
+    _working = _saved;
+  }
+
+  /// Creates a version-guarded payload for the caller's server save operation.
+  /// A local preview is not authorization or proof of persisted data freshness.
+  BudgetDraftSubmission prepareSave({required int currentVersion}) {
+    _ensureOpen();
+    if (isStaleAt(currentVersion)) {
+      throw StateError('Draft is stale; reload the latest trip before saving');
+    }
+    final result = preview;
+    if (!result.isComplete || !result.isWithinBudget) {
+      throw StateError(
+        'Draft must be complete and within budget before saving',
+      );
+    }
+    return BudgetDraftSubmission(
+      expectedVersion: expectedVersion,
+      lines: _working,
+    );
+  }
+
+  void _ensureOpen() {
+    if (_cancelled) throw StateError('Draft has been cancelled');
+  }
+}
+
+class BudgetDraftSubmission {
+  final int expectedVersion;
+  final List<BudgetLine> lines;
+  BudgetDraftSubmission({
+    required this.expectedVersion,
+    required List<BudgetLine> lines,
+  }) : lines = List.unmodifiable(lines);
+}

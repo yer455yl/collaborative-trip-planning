@@ -64,6 +64,7 @@ The reduced [MVP decision](docs/mvp-scope-and-responsibilities.md), [requirement
 | Diagrams | [editable sources and PNG index](diagrams/README.md) |
 | AI and UX | [AI design](docs/ai-module-design.docx), [screen descriptions](docs/ux-screen-descriptions.docx), [static PNGs](docs/ux/) |
 | Verification | [MVP plan](docs/verification-and-evaluation-plan.md), [server case contribution](docs/server-testing-plan.md) |
+| PA2 individual budget slice | [PA2 package index](docs/pa2/zukhra/README.md): requirements/backlog, architecture and ADRs, plan/risks, verification, AI log and editable state diagram |
 | Management | [risks/milestones](docs/project-management-and-risks.docx), [handoff](docs/team-handoff.md), [Zukhra index](docs/zukhra-pre-defense-submission.md) |
 
 ## Structure

@@ -46,6 +46,10 @@ void rejects(void Function() action) {
     return;
   } on FormatException {
     return;
+  } on StateError {
+    return;
+  } on UnsupportedError {
+    return;
   }
   throw StateError('Expected input rejection');
 }
@@ -183,6 +187,81 @@ void main() {
       }
       throw StateError('Mutable result');
     },
+    'draft edit recalculates without mutating saved input': () {
+      final saved = [line()];
+      final draft = BudgetDraft(trip: trip(), expectedVersion: 7, saved: saved);
+      draft.edit(removeIds: {'a'}, additions: [line(price: 200000)]);
+      equal(draft.preview.totalMinor, 200000);
+      equal(saved.single.priceMinor, 100000);
+    },
+    'draft exact per person and group totals': () {
+      final draft = BudgetDraft(
+        trip: trip(),
+        expectedVersion: 7,
+        saved: [line()],
+      );
+      draft.edit(
+        additions: [line(id: 'b', unit: CostUnit.perPerson, price: 2500)],
+      );
+      equal(draft.preview.totalMinor, 105000);
+      equal(draft.preview.remainingMinor, 895000);
+    },
+    'draft cancellation restores original snapshot': () {
+      final saved = [line()];
+      final draft = BudgetDraft(trip: trip(), expectedVersion: 7, saved: saved);
+      draft.edit(removeIds: {'a'}, additions: [line(price: 300000)]);
+      draft.cancel();
+      equal(draft.isCancelled, true);
+      equal(draft.lines.single.priceMinor, 100000);
+      equal(saved.single.priceMinor, 100000);
+      rejects(() => draft.prepareSave(currentVersion: 7));
+    },
+    'stale draft blocks save and exposes version mismatch': () {
+      final draft = BudgetDraft(
+        trip: trip(),
+        expectedVersion: 7,
+        saved: [line()],
+      );
+      equal(draft.isStaleAt(8), true);
+      rejects(() => draft.prepareSave(currentVersion: 8));
+    },
+    'current draft creates immutable version guarded submission': () {
+      final draft = BudgetDraft(
+        trip: trip(),
+        expectedVersion: 7,
+        saved: [line()],
+      );
+      final submission = draft.prepareSave(currentVersion: 7);
+      equal(submission.expectedVersion, 7);
+      equal(submission.lines.single.id, 'a');
+      rejects(() => submission.lines.clear());
+    },
+    'draft rejects incomplete or over limit proposal': () {
+      final incomplete = BudgetDraft(
+        trip: trip(),
+        expectedVersion: 7,
+        saved: [line(price: null)],
+      );
+      rejects(() => incomplete.prepareSave(currentVersion: 7));
+      final expensive = BudgetDraft(
+        trip: trip(limit: 50000),
+        expectedVersion: 7,
+        saved: [line()],
+      );
+      rejects(() => expensive.prepareSave(currentVersion: 7));
+    },
+    'invalid edit does not replace draft state': () {
+      final draft = BudgetDraft(
+        trip: trip(),
+        expectedVersion: 7,
+        saved: [line()],
+      );
+      rejects(() => draft.edit(removeIds: {'missing'}));
+      equal(draft.preview.totalMinor, 100000);
+    },
+    'negative base version rejected': () => rejects(
+      () => BudgetDraft(trip: trip(), expectedVersion: -1, saved: [line()]),
+    ),
   };
   for (final entry in tests.entries) {
     entry.value();
